@@ -1,4 +1,4 @@
-# Pricing Model — Pasar Pagi (konservatif, bukan janji pendapatan)
+# Pricing Model — Morning Market (konservatif, bukan janji pendapatan)
 Asumsi fee dari MARKET_RESEARCH.md §4. Semua angka USD, sebelum pajak penghasilan pribadi & sebelum withholding (lihat catatan). Biaya produksi Rp0; satu-satunya biaya platform potensial: fee verifikasi pajak itch satu kali $3 (dipotong dari earnings, bukan kartu di muka — verifikasi saat onboarding).
 
 ## Net per penjualan

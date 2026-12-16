@@ -48,7 +48,7 @@
   "products": [
     {
       "id": "pasar-pagi-asset-pack",
-      "name": "Pasar Pagi — Cozy Southeast Asian Street Market Pack",
+      "name": "Morning Market — Cozy Southeast Asian Street Market Pack",
       "type": "3d_asset_pack",
       "status": "ready_to_publish",
       "props": 47,
@@ -59,7 +59,7 @@
     },
     {
       "id": "pasar-pagi-game",
-      "name": "Pasar Pagi: Market Rush",
+      "name": "Morning Market Rush",
       "type": "html5_game",
       "status": "live_free_on_own_site_ready_to_publish",
       "price_usd": 0,
@@ -71,7 +71,7 @@
     },
     {
       "id": "pasar-pagi-bundle",
-      "name": "Pasar Pagi Bundle (Asset Pack + Game)",
+      "name": "Morning Market Bundle (Asset Pack + Game)",
       "type": "bundle",
       "status": "ready_to_publish",
       "price_usd": 9.99,
@@ -81,7 +81,7 @@
     },
     {
       "id": "pasar-pagi-free-sampler",
-      "name": "Pasar Pagi Free Sampler (8 props)",
+      "name": "Morning Market Free Sampler (8 props)",
       "type": "free_sampler",
       "status": "ready_to_publish",
       "price_usd": 0,
@@ -93,5 +93,11 @@
   "sales_actual": 0,
   "started": "2026-12-17",
   "visitors_actual": null,
-  "site": "https://pasarpagi.goncalvesilham.workers.dev/"
+  "site": "https://pasarpagi.goncalvesilham.workers.dev/",
+  "github": {
+    "repo": "https://github.com/ilhamrafli2/bankr/tree/main/pasar-pagi-factory",
+    "commit": "07e1d55cc424eabeb77115b05669bb1a03fa2b02",
+    "files_pushed": 24,
+    "note": "Source/docs only; binary product files stay local for marketplace"
+  }
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Procedural cover art for Pasar Pagi: Market Rush (PIL only, no external assets)."""
+"""Procedural cover art for Morning Market Rush (PIL only, no external assets)."""
 from PIL import Image, ImageDraw, ImageFont
 import os
 
@@ -97,8 +97,8 @@ def make(W, H, out, compact=False):
     f_sub = font(BOLD, int(title_size * .46))
     f_tag = font(REG, max(17, int(W * .021)))
     ty = int(H * .045)
-    d.text((W//2 + 4, ty + 4), "PASAR PAGI", font=f_title, fill=(138, 75, 42), anchor="ma", stroke_width=2, stroke_fill=(138,75,42))
-    d.text((W//2, ty), "PASAR PAGI", font=f_title, fill=(59, 35, 20), anchor="ma", stroke_width=2, stroke_fill=(255, 247, 230))
+    d.text((W//2 + 4, ty + 4), "MORNING MARKET", font=f_title, fill=(138, 75, 42), anchor="ma", stroke_width=2, stroke_fill=(138,75,42))
+    d.text((W//2, ty), "MORNING MARKET", font=f_title, fill=(59, 35, 20), anchor="ma", stroke_width=2, stroke_fill=(255, 247, 230))
     d.text((W//2, ty + title_size + int(6*s)), "— MARKET RUSH —", font=f_sub, fill=(214, 69, 65), anchor="ma", stroke_width=2, stroke_fill=(255, 247, 230))
     # tagline pill
     tag = "Serve the morning crowd. Fill the basket. Beat the clock!"

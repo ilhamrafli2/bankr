@@ -1,7 +1,7 @@
-# Market Research — Pasar Pagi (Game + 3D Asset Factory, Rp0)
+# Market Research — Morning Market (Game + 3D Asset Factory, Rp0)
 Tanggal riset: 2026-12-17. Sumber: hasil browser.search hari ini; URL dicantumkan persis dari hasil pencarian. Harga adalah harga listing saat terindeks (bisa harga sale), bukan data penjualan. Tidak ada data penjualan publik yang terverifikasi di riset ini — jangan anggap harga listing = laku.
 
-Produk kita (paralel dibangun): (1) "Pasar Pagi — Cozy Southeast Asian Street Market Pack", 36+ prop low-poly GLB/OBJ [JUMLAH FINAL: placeholder builder]; (2) game HTML5 "Pasar Pagi: Market Rush".
+Produk kita (paralel dibangun): (1) "Morning Market — Cozy Southeast Asian Street Market Pack", 36+ prop low-poly GLB/OBJ [JUMLAH FINAL: placeholder builder]; (2) game HTML5 "Morning Market Rush".
 
 ## 1. Kompetitor itch.io — market/shop/cozy generik
 | Produk | Aset | Harga terindeks | Format/positioning | URL |

@@ -1,4 +1,4 @@
-# Pasar Pagi: Market Rush
+# Morning Market Rush
 
 A cozy, fast-paced HTML5 game about running a morning market stall (*pasar pagi*) in Indonesia. Customers arrive with shopping lists — fill each basket exactly as ordered before their patience runs out, earn coins, build combos, and hit the day's coin target to unlock a busier tomorrow.
 

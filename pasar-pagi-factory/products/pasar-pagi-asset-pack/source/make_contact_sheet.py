@@ -21,7 +21,7 @@ def font(size):
             return ImageFont.truetype(p, size)
     return ImageFont.load_default()
 
-title = f"Pasar Pagi — Cozy Southeast Asian Street Market Pack · {len(names)} props"
+title = f"Morning Market — Cozy Southeast Asian Street Market Pack · {len(names)} props"
 draw.text((24, 26), title, fill=(90, 55, 25), font=font(30))
 label_font = font(19)
 for i, name in enumerate(names):

@@ -29,6 +29,6 @@ A full market corner built from [PROP_COUNT] props at a few hundred triangles ea
 Add simple box colliders to stalls and carts, keep the main lane at least 2 m clear for character movement, and place interactable counters facing the lane. If you are prototyping a shop-keeper loop, the scene doubles as your test level: customers path down the lane, stop at counters, and queue — exactly the layout a morning market already gives you.
 
 ## Try it with a free sampler
-We built **Pasar Pagi**, a cozy Southeast Asian street-market pack ([PROP_COUNT] low-poly props, GLB/OBJ), and a free browser mini-game, *Pasar Pagi: Market Rush*, using the same props in a real scene. Download the free sampler from the product page, drop the stalls into your project, and check scale and style before buying anything. [LINK_PRODUK]
+We built **Morning Market**, a cozy Southeast Asian street-market pack ([PROP_COUNT] low-poly props, GLB/OBJ), and a free browser mini-game, *Morning Market Rush*, using the same props in a real scene. Download the free sampler from the product page, drop the stalls into your project, and check scale and style before buying anything. [LINK_PRODUK]
 
-*Disclosure: the Pasar Pagi models are generated procedurally with Python/Blender scripts written with AI coding assistance, then curated and checked by hand.*
+*Disclosure: the Morning Market models are generated procedurally with Python/Blender scripts written with AI coding assistance, then curated and checked by hand.*

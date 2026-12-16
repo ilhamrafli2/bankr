@@ -1,4 +1,4 @@
-# QA Report — Pasar Pagi: Market Rush
+# QA Report — Morning Market Rush
 
 Tanggal uji: 2026-12-17 (WIB). Semua hasil di bawah adalah hasil nyata dari perintah yang dijalankan, bukan klaim.
 

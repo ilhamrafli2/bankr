@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-16T19:27:09.339323+00:00",
+  "generated_at": "2026-12-16T19:43:02.566825+00:00",
   "products_total": 4,
   "products": [
     {
       "id": "pasar-pagi-asset-pack",
-      "name": "Pasar Pagi — Cozy Southeast Asian Street Market Pack",
+      "name": "Morning Market — Cozy Southeast Asian Street Market Pack",
       "type": "3d_asset_pack",
       "status": "ready_to_publish",
       "props": 47,
@@ -15,7 +15,7 @@
     },
     {
       "id": "pasar-pagi-game",
-      "name": "Pasar Pagi: Market Rush",
+      "name": "Morning Market Rush",
       "type": "html5_game",
       "status": "live_free_on_own_site_ready_to_publish",
       "price_usd": 0,
@@ -27,7 +27,7 @@
     },
     {
       "id": "pasar-pagi-bundle",
-      "name": "Pasar Pagi Bundle (Asset Pack + Game)",
+      "name": "Morning Market Bundle (Asset Pack + Game)",
       "type": "bundle",
       "status": "ready_to_publish",
       "price_usd": 9.99,
@@ -37,7 +37,7 @@
     },
     {
       "id": "pasar-pagi-free-sampler",
-      "name": "Pasar Pagi Free Sampler (8 props)",
+      "name": "Morning Market Free Sampler (8 props)",
       "type": "free_sampler",
       "status": "ready_to_publish",
       "price_usd": 0,
@@ -47,13 +47,13 @@
   ],
   "asset_pack_zip": {
     "exists": true,
-    "bytes": 15932628,
+    "bytes": 15951773,
     "entries": 195,
     "corrupt_entry": null
   },
   "game_zip": {
     "exists": true,
-    "bytes": 126729,
+    "bytes": 135966,
     "entries": 3,
     "corrupt_entry": null
   },
@@ -61,7 +61,7 @@
     "count": 48,
     "valid": 48
   },
-  "game_html_bytes": 29555,
+  "game_html_bytes": 29551,
   "previews": [
     "products/pasar-pagi-asset-pack/preview/contact_sheet_all_props.png",
     "products/pasar-pagi-asset-pack/preview/hero_market_scene.png",

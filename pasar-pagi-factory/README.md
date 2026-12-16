@@ -17,8 +17,8 @@ Operator bisnis digital modal **Rp0**: riset → pilih → bangun → uji → pu
 - `logs/` — log operasi & self-healing
 
 ## Produk
-1. **Pasar Pagi — Cozy Southeast Asian Street Market Pack** (3D low-poly, GLB/OBJ)
-2. **Pasar Pagi: Market Rush** (game HTML5, demo funnel + produk berbayar/PWYW)
+1. **Morning Market — Cozy Southeast Asian Street Market Pack** (3D low-poly, GLB/OBJ)
+2. **Morning Market Rush** (game HTML5, demo funnel + produk berbayar/PWYW)
 3. Bundle keduanya.
 
 ## Marketplace target
