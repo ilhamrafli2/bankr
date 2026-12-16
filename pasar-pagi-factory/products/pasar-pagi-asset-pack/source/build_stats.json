@@ -1,0 +1,484 @@
+{
+  "prop_count": 47,
+  "props": {
+    "Basket_Bamboo": {
+      "tris": 2088,
+      "dims_m": [
+        0.68,
+        0.68,
+        0.742
+      ]
+    },
+    "Bench_Wood": {
+      "tris": 84,
+      "dims_m": [
+        1.5,
+        0.415,
+        0.98
+      ]
+    },
+    "Bicycle_City": {
+      "tris": 3000,
+      "dims_m": [
+        1.896,
+        0.61,
+        1.083
+      ]
+    },
+    "Bottle_ChiliSauce": {
+      "tris": 192,
+      "dims_m": [
+        0.111,
+        0.114,
+        0.28
+      ]
+    },
+    "Bottle_SoySauce": {
+      "tris": 192,
+      "dims_m": [
+        0.111,
+        0.114,
+        0.32
+      ]
+    },
+    "Bread_Loaves": {
+      "tris": 1020,
+      "dims_m": [
+        0.634,
+        0.464,
+        0.421
+      ]
+    },
+    "Bucket_Ember": {
+      "tris": 744,
+      "dims_m": [
+        0.58,
+        0.58,
+        0.676
+      ]
+    },
+    "Cake_KueTray": {
+      "tris": 3272,
+      "dims_m": [
+        0.888,
+        0.856,
+        0.21
+      ]
+    },
+    "Cart_GerobakBakso": {
+      "tris": 4112,
+      "dims_m": [
+        2.377,
+        1.756,
+        2.698
+      ]
+    },
+    "Cart_GerobakSayur": {
+      "tris": 6040,
+      "dims_m": [
+        2.407,
+        2.021,
+        1.201
+      ]
+    },
+    "Chair_Plastic": {
+      "tris": 120,
+      "dims_m": [
+        0.474,
+        0.532,
+        0.961
+      ]
+    },
+    "Crate_Wood": {
+      "tris": 204,
+      "dims_m": [
+        0.614,
+        0.464,
+        0.34
+      ]
+    },
+    "DisplayCase_Glass": {
+      "tris": 5508,
+      "dims_m": [
+        1.3,
+        0.6,
+        1.41
+      ]
+    },
+    "Egg_Tray": {
+      "tris": 2364,
+      "dims_m": [
+        0.52,
+        0.38,
+        0.182
+      ]
+    },
+    "Fence_Bamboo": {
+      "tris": 2316,
+      "dims_m": [
+        2.16,
+        0.128,
+        1.147
+      ]
+    },
+    "Fish_Tray": {
+      "tris": 2028,
+      "dims_m": [
+        0.916,
+        0.505,
+        0.24
+      ]
+    },
+    "Fruit_BananaBunch": {
+      "tris": 4792,
+      "dims_m": [
+        0.6,
+        0.6,
+        0.28
+      ]
+    },
+    "Fruit_OrangePile": {
+      "tris": 2404,
+      "dims_m": [
+        0.74,
+        0.74,
+        0.218
+      ]
+    },
+    "Fruit_Pineapple": {
+      "tris": 1288,
+      "dims_m": [
+        0.361,
+        0.354,
+        0.798
+      ]
+    },
+    "Fruit_Watermelon": {
+      "tris": 3944,
+      "dims_m": [
+        1.045,
+        0.572,
+        0.643
+      ]
+    },
+    "Glass_Tea": {
+      "tris": 156,
+      "dims_m": [
+        0.117,
+        0.12,
+        0.18
+      ]
+    },
+    "Kettle_Teko": {
+      "tris": 792,
+      "dims_m": [
+        0.588,
+        0.4,
+        0.464
+      ]
+    },
+    "Lamp_HangingBulb": {
+      "tris": 300,
+      "dims_m": [
+        0.48,
+        0.48,
+        0.705
+      ]
+    },
+    "Lantern_Paper": {
+      "tris": 1488,
+      "dims_m": [
+        0.48,
+        0.48,
+        0.941
+      ]
+    },
+    "Plant_Pot": {
+      "tris": 772,
+      "dims_m": [
+        0.658,
+        0.611,
+        0.916
+      ]
+    },
+    "Plate_RiceMeal": {
+      "tris": 944,
+      "dims_m": [
+        0.346,
+        0.346,
+        0.168
+      ]
+    },
+    "Pot_Large": {
+      "tris": 1484,
+      "dims_m": [
+        0.596,
+        0.56,
+        0.585
+      ]
+    },
+    "Roof_CorrugatedTile": {
+      "tris": 588,
+      "dims_m": [
+        3.0,
+        2.27,
+        0.181
+      ]
+    },
+    "Sack_Rice": {
+      "tris": 556,
+      "dims_m": [
+        0.646,
+        0.562,
+        0.857
+      ]
+    },
+    "Scale_Analog": {
+      "tris": 1288,
+      "dims_m": [
+        0.42,
+        0.426,
+        0.808
+      ]
+    },
+    "Sign_MenuBoard": {
+      "tris": 132,
+      "dims_m": [
+        0.78,
+        0.613,
+        0.933
+      ]
+    },
+    "Stall_Fruit": {
+      "tris": 5544,
+      "dims_m": [
+        2.54,
+        2.008,
+        2.742
+      ]
+    },
+    "Stall_Vegetable": {
+      "tris": 5448,
+      "dims_m": [
+        2.54,
+        2.008,
+        2.742
+      ]
+    },
+    "Stall_WarungFood": {
+      "tris": 1080,
+      "dims_m": [
+        2.54,
+        2.008,
+        2.742
+      ]
+    },
+    "Stove_Portable": {
+      "tris": 480,
+      "dims_m": [
+        0.52,
+        0.475,
+        0.405
+      ]
+    },
+    "Table_Wood": {
+      "tris": 132,
+      "dims_m": [
+        1.3,
+        0.8,
+        0.791
+      ]
+    },
+    "Tile_Sidewalk": {
+      "tris": 132,
+      "dims_m": [
+        2.0,
+        2.0,
+        0.125
+      ]
+    },
+    "TrashBin": {
+      "tris": 448,
+      "dims_m": [
+        0.69,
+        0.69,
+        0.72
+      ]
+    },
+    "Tree_Shade": {
+      "tris": 2544,
+      "dims_m": [
+        3.09,
+        2.88,
+        3.611
+      ]
+    },
+    "Umbrella_Market": {
+      "tris": 1656,
+      "dims_m": [
+        2.5,
+        2.5,
+        2.8
+      ]
+    },
+    "UtilityPole": {
+      "tris": 512,
+      "dims_m": [
+        1.7,
+        4.406,
+        5.2
+      ]
+    },
+    "Veg_CabbagePile": {
+      "tris": 1244,
+      "dims_m": [
+        0.75,
+        0.76,
+        0.25
+      ]
+    },
+    "Veg_CarrotBunch": {
+      "tris": 1068,
+      "dims_m": [
+        0.564,
+        0.414,
+        0.618
+      ]
+    },
+    "Veg_ChiliPile": {
+      "tris": 5300,
+      "dims_m": [
+        0.614,
+        0.464,
+        0.366
+      ]
+    },
+    "Veg_TomatoPile": {
+      "tris": 2544,
+      "dims_m": [
+        0.74,
+        0.74,
+        0.32
+      ]
+    },
+    "Wall_WarungModular": {
+      "tris": 432,
+      "dims_m": [
+        3.28,
+        0.32,
+        2.6
+      ]
+    },
+    "Wok_Frying": {
+      "tris": 1712,
+      "dims_m": [
+        0.935,
+        0.616,
+        0.349
+      ]
+    }
+  },
+  "total_tris_unique_props": 84488,
+  "exports": {
+    "glb": [
+      "Basket_Bamboo.glb",
+      "Bench_Wood.glb",
+      "Bicycle_City.glb",
+      "Bottle_ChiliSauce.glb",
+      "Bottle_SoySauce.glb",
+      "Bread_Loaves.glb",
+      "Bucket_Ember.glb",
+      "Cake_KueTray.glb",
+      "Cart_GerobakBakso.glb",
+      "Cart_GerobakSayur.glb",
+      "Chair_Plastic.glb",
+      "Crate_Wood.glb",
+      "DisplayCase_Glass.glb",
+      "Egg_Tray.glb",
+      "Fence_Bamboo.glb",
+      "Fish_Tray.glb",
+      "Fruit_BananaBunch.glb",
+      "Fruit_OrangePile.glb",
+      "Fruit_Pineapple.glb",
+      "Fruit_Watermelon.glb",
+      "Glass_Tea.glb",
+      "Kettle_Teko.glb",
+      "Lamp_HangingBulb.glb",
+      "Lantern_Paper.glb",
+      "Plant_Pot.glb",
+      "Plate_RiceMeal.glb",
+      "Pot_Large.glb",
+      "Roof_CorrugatedTile.glb",
+      "Sack_Rice.glb",
+      "Scale_Analog.glb",
+      "Sign_MenuBoard.glb",
+      "Stall_Fruit.glb",
+      "Stall_Vegetable.glb",
+      "Stall_WarungFood.glb",
+      "Stove_Portable.glb",
+      "Table_Wood.glb",
+      "Tile_Sidewalk.glb",
+      "TrashBin.glb",
+      "Tree_Shade.glb",
+      "Umbrella_Market.glb",
+      "UtilityPole.glb",
+      "Veg_CabbagePile.glb",
+      "Veg_CarrotBunch.glb",
+      "Veg_ChiliPile.glb",
+      "Veg_TomatoPile.glb",
+      "Wall_WarungModular.glb",
+      "Wok_Frying.glb"
+    ],
+    "obj": [
+      "Basket_Bamboo.obj",
+      "Bench_Wood.obj",
+      "Bicycle_City.obj",
+      "Bottle_ChiliSauce.obj",
+      "Bottle_SoySauce.obj",
+      "Bread_Loaves.obj",
+      "Bucket_Ember.obj",
+      "Cake_KueTray.obj",
+      "Cart_GerobakBakso.obj",
+      "Cart_GerobakSayur.obj",
+      "Chair_Plastic.obj",
+      "Crate_Wood.obj",
+      "DisplayCase_Glass.obj",
+      "Egg_Tray.obj",
+      "Fence_Bamboo.obj",
+      "Fish_Tray.obj",
+      "Fruit_BananaBunch.obj",
+      "Fruit_OrangePile.obj",
+      "Fruit_Pineapple.obj",
+      "Fruit_Watermelon.obj",
+      "Glass_Tea.obj",
+      "Kettle_Teko.obj",
+      "Lamp_HangingBulb.obj",
+      "Lantern_Paper.obj",
+      "Plant_Pot.obj",
+      "Plate_RiceMeal.obj",
+      "Pot_Large.obj",
+      "Roof_CorrugatedTile.obj",
+      "Sack_Rice.obj",
+      "Scale_Analog.obj",
+      "Sign_MenuBoard.obj",
+      "Stall_Fruit.obj",
+      "Stall_Vegetable.obj",
+      "Stall_WarungFood.obj",
+      "Stove_Portable.obj",
+      "Table_Wood.obj",
+      "Tile_Sidewalk.obj",
+      "TrashBin.obj",
+      "Tree_Shade.obj",
+      "Umbrella_Market.obj",
+      "UtilityPole.obj",
+      "Veg_CabbagePile.obj",
+      "Veg_CarrotBunch.obj",
+      "Veg_ChiliPile.obj",
+      "Veg_TomatoPile.obj",
+      "Wall_WarungModular.obj",
+      "Wok_Frying.obj"
+    ],
+    "fbx": "PasarPagi_FullScene.fbx",
+    "combined_glb": "PasarPagi_FullScene.glb"
+  }
+}

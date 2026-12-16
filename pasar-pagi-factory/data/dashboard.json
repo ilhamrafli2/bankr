@@ -1,0 +1,167 @@
+{
+  "generated_at": "2026-12-16T19:27:09.339323+00:00",
+  "products_total": 4,
+  "products": [
+    {
+      "id": "pasar-pagi-asset-pack",
+      "name": "Pasar Pagi — Cozy Southeast Asian Street Market Pack",
+      "type": "3d_asset_pack",
+      "status": "ready_to_publish",
+      "props": 47,
+      "price_usd": 7.99,
+      "launch_price_usd": 4.99,
+      "zip": "products/pasar-pagi-asset-pack.zip",
+      "published": []
+    },
+    {
+      "id": "pasar-pagi-game",
+      "name": "Pasar Pagi: Market Rush",
+      "type": "html5_game",
+      "status": "live_free_on_own_site_ready_to_publish",
+      "price_usd": 0,
+      "suggested_pwyw_usd": 3.99,
+      "zip": "products/pasar-pagi-game.zip",
+      "published": [
+        "https://pasarpagi.goncalvesilham.workers.dev/play"
+      ]
+    },
+    {
+      "id": "pasar-pagi-bundle",
+      "name": "Pasar Pagi Bundle (Asset Pack + Game)",
+      "type": "bundle",
+      "status": "ready_to_publish",
+      "price_usd": 9.99,
+      "launch_price_usd": 7.99,
+      "zip": "products/pasar-pagi-bundle.zip",
+      "published": []
+    },
+    {
+      "id": "pasar-pagi-free-sampler",
+      "name": "Pasar Pagi Free Sampler (8 props)",
+      "type": "free_sampler",
+      "status": "ready_to_publish",
+      "price_usd": 0,
+      "zip": "products/pasar-pagi-free-sampler.zip",
+      "published": []
+    }
+  ],
+  "asset_pack_zip": {
+    "exists": true,
+    "bytes": 15932628,
+    "entries": 195,
+    "corrupt_entry": null
+  },
+  "game_zip": {
+    "exists": true,
+    "bytes": 126729,
+    "entries": 3,
+    "corrupt_entry": null
+  },
+  "glb": {
+    "count": 48,
+    "valid": 48
+  },
+  "game_html_bytes": 29555,
+  "previews": [
+    "products/pasar-pagi-asset-pack/preview/contact_sheet_all_props.png",
+    "products/pasar-pagi-asset-pack/preview/hero_market_scene.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Basket_Bamboo.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Bench_Wood.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Bicycle_City.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Bottle_ChiliSauce.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Bottle_SoySauce.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Bread_Loaves.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Bucket_Ember.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Cake_KueTray.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Cart_GerobakBakso.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Cart_GerobakSayur.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Chair_Plastic.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Crate_Wood.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/DisplayCase_Glass.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Egg_Tray.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Fence_Bamboo.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Fish_Tray.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Fruit_BananaBunch.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Fruit_OrangePile.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Fruit_Pineapple.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Fruit_Watermelon.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Glass_Tea.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Kettle_Teko.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Lamp_HangingBulb.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Lantern_Paper.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Plant_Pot.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Plate_RiceMeal.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Pot_Large.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Roof_CorrugatedTile.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Sack_Rice.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Scale_Analog.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Sign_MenuBoard.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Stall_Fruit.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Stall_Vegetable.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Stall_WarungFood.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Stove_Portable.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Table_Wood.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Tile_Sidewalk.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/TrashBin.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Tree_Shade.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Umbrella_Market.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/UtilityPole.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Veg_CabbagePile.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Veg_CarrotBunch.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Veg_ChiliPile.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Veg_TomatoPile.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Wall_WarungModular.png",
+    "products/pasar-pagi-asset-pack/preview/thumbs/Wok_Frying.png",
+    "products/pasar-pagi-game/cover.png",
+    "products/pasar-pagi-game/thumbnail.png"
+  ],
+  "sales_actual": 0,
+  "revenue_usd_actual": 0,
+  "cost_idr": 0,
+  "visitors_actual": null,
+  "marketplaces": {
+    "cloudflare_site": {
+      "note": "Free tier, untuk halaman produk",
+      "status": "connected"
+    },
+    "fab": {
+      "note": "Setelah itch.io jalan; payout min $100",
+      "status": "later"
+    },
+    "gumroad": {
+      "note": "Connect via Muse connector oleh pemilik",
+      "status": "not_connected"
+    },
+    "itch_io": {
+      "note": "Buat/login akun + tax interview + payout oleh pemilik",
+      "status": "owner_action_required"
+    },
+    "playdrop": {
+      "note": "Connect via Muse connector oleh pemilik",
+      "status": "not_connected"
+    }
+  },
+  "automation": [
+    {
+      "id": "game-asset-factory-harian",
+      "schedule": "daily ~09.16 WIB",
+      "active": true,
+      "job": "riset+healthcheck+marketplace+self-healing"
+    },
+    {
+      "id": "game-asset-factory-mingguan",
+      "schedule": "weekly Mon ~10.16 WIB",
+      "active": true,
+      "job": "evaluasi strategi+harga+produk berikutnya"
+    }
+  ],
+  "owner_actions": [
+    "itch.io: buat/login akun + aktifkan seller (~10 mnt)",
+    "itch.io: pilih Collected by itch.io (Payouts), tax interview, hubungkan PayPal/Payoneer",
+    "Setujui disclosure AI + lisensi final, lalu Muse publish listing dari ops/LISTINGS.md",
+    "Connect Gumroad via Muse connector (opsional tahap 2)",
+    "Fab publisher + PlayDrop (tahap lanjut)"
+  ],
+  "problems": [],
+  "healthy": true
+}

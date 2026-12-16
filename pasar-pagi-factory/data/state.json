@@ -1,0 +1,97 @@
+{
+  "automation": [
+    {
+      "id": "game-asset-factory-harian",
+      "schedule": "daily ~09.16 WIB",
+      "active": true,
+      "job": "riset+healthcheck+marketplace+self-healing"
+    },
+    {
+      "id": "game-asset-factory-mingguan",
+      "schedule": "weekly Mon ~10.16 WIB",
+      "active": true,
+      "job": "evaluasi strategi+harga+produk berikutnya"
+    }
+  ],
+  "business": "MUSE Game & 3D Asset Factory",
+  "cost_idr": 0,
+  "currency_note": "Pendapatan hanya dicatat setelah transaksi terkonfirmasi. Nol berarti benar-benar nol.",
+  "marketplaces": {
+    "cloudflare_site": {
+      "note": "Free tier, untuk halaman produk",
+      "status": "connected"
+    },
+    "fab": {
+      "note": "Setelah itch.io jalan; payout min $100",
+      "status": "later"
+    },
+    "gumroad": {
+      "note": "Connect via Muse connector oleh pemilik",
+      "status": "not_connected"
+    },
+    "itch_io": {
+      "note": "Buat/login akun + tax interview + payout oleh pemilik",
+      "status": "owner_action_required"
+    },
+    "playdrop": {
+      "note": "Connect via Muse connector oleh pemilik",
+      "status": "not_connected"
+    }
+  },
+  "owner_actions": [
+    "itch.io: buat/login akun + aktifkan seller (~10 mnt)",
+    "itch.io: pilih Collected by itch.io (Payouts), tax interview, hubungkan PayPal/Payoneer",
+    "Setujui disclosure AI + lisensi final, lalu Muse publish listing dari ops/LISTINGS.md",
+    "Connect Gumroad via Muse connector (opsional tahap 2)",
+    "Fab publisher + PlayDrop (tahap lanjut)"
+  ],
+  "products": [
+    {
+      "id": "pasar-pagi-asset-pack",
+      "name": "Pasar Pagi — Cozy Southeast Asian Street Market Pack",
+      "type": "3d_asset_pack",
+      "status": "ready_to_publish",
+      "props": 47,
+      "price_usd": 7.99,
+      "launch_price_usd": 4.99,
+      "zip": "products/pasar-pagi-asset-pack.zip",
+      "published": []
+    },
+    {
+      "id": "pasar-pagi-game",
+      "name": "Pasar Pagi: Market Rush",
+      "type": "html5_game",
+      "status": "live_free_on_own_site_ready_to_publish",
+      "price_usd": 0,
+      "suggested_pwyw_usd": 3.99,
+      "zip": "products/pasar-pagi-game.zip",
+      "published": [
+        "https://pasarpagi.goncalvesilham.workers.dev/play"
+      ]
+    },
+    {
+      "id": "pasar-pagi-bundle",
+      "name": "Pasar Pagi Bundle (Asset Pack + Game)",
+      "type": "bundle",
+      "status": "ready_to_publish",
+      "price_usd": 9.99,
+      "launch_price_usd": 7.99,
+      "zip": "products/pasar-pagi-bundle.zip",
+      "published": []
+    },
+    {
+      "id": "pasar-pagi-free-sampler",
+      "name": "Pasar Pagi Free Sampler (8 props)",
+      "type": "free_sampler",
+      "status": "ready_to_publish",
+      "price_usd": 0,
+      "zip": "products/pasar-pagi-free-sampler.zip",
+      "published": []
+    }
+  ],
+  "revenue_usd_actual": 0,
+  "sales_actual": 0,
+  "started": "2026-12-17",
+  "visitors_actual": null,
+  "site": "https://pasarpagi.goncalvesilham.workers.dev/"
+}

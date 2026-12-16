@@ -1,0 +1,25 @@
+Pasar Pagi — Cozy Southeast Asian Street Market Pack
+License Agreement
+
+Copyright (c) 2026 the pack author. All rights reserved except as granted below.
+
+YOU MAY:
+- Use these assets in commercial and non-commercial games, apps, videos,
+  and other interactive or rendered projects.
+- Modify the assets (recolor, rescale, combine, edit geometry) for use
+  inside your own projects.
+- Ship the assets as part of a compiled game/product where end users
+  cannot extract them as standalone asset files.
+
+YOU MAY NOT:
+- Redistribute, resell, sublicense, share, or give away the raw asset
+  files (in whole or in part), whether modified or unmodified, on their
+  own or as part of another asset pack, template, or stock library.
+- Claim authorship of the original assets.
+
+The assets are provided "as is", without warranty of any kind.
+
+Disclosure: this pack was authored procedurally in code (Blender Python)
+with AI assistance, then reviewed and quality-checked by a human-directed
+pipeline. No third-party textures, models, or stock assets are included;
+all materials are flat solid colors defined in the source file.

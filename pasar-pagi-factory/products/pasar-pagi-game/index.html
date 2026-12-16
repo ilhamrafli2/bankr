@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Pasar Pagi: Market Rush</title>
+<meta name="description" content="A cozy fast-paced market stall game. Serve morning customers, fill baskets, earn coins, and beat the day target!">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#3b2314;--paper:#fff7e6;--red:#d64541;--orange:#f39c3c;--green:#3a9d5c;--teal:#1f8a8a;--gold:#f7c948;--shadow:0 10px 28px rgba(59,35,20,.25)}
+html,body{margin:0;padding:0;min-height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:linear-gradient(#ffe3a3 0%,#ffd08a 34%,#f7a56b 62%,#8a4b2a 100%)}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:3px solid #1f8a8a;outline-offset:2px}
+#app{max-width:980px;margin:0 auto;padding:10px 12px 22px;position:relative;z-index:2}
+/* sky deco */
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.sun{position:absolute;top:26px;right:6%;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff3b0,#f7c948 65%,#f39c3c);box-shadow:0 0 60px 24px rgba(247,201,72,.55);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.cloud{position:absolute;background:#fff;border-radius:999px;opacity:.92;animation:drift linear infinite}
+.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud{width:110px;height:34px}.cloud:before{width:52px;height:52px;top:-26px;left:16px}.cloud:after{width:38px;height:38px;top:-18px;right:14px}
+.c1{top:54px;left:-130px;animation-duration:52s}.c2{top:118px;left:-130px;transform:scale(.7);animation-duration:74s;animation-delay:-30s}.c3{top:28px;left:-130px;transform:scale(.55);animation-duration:64s;animation-delay:-18s}
+@keyframes drift{to{transform:translateX(115vw)}}
+.hills{position:absolute;left:0;right:0;bottom:0;height:150px;background:radial-gradient(ellipse 60% 100% at 15% 110%,#5aa65a 60%,transparent 61%),radial-gradient(ellipse 70% 110% at 85% 115%,#3a8a4c 60%,transparent 61%)}
+/* generic */
+.card{background:var(--paper);border:3px solid #8a4b2a;border-radius:20px;box-shadow:var(--shadow)}
+.btn{background:linear-gradient(#ffb84d,#f39c3c);color:#3b2314;font-weight:900;border:3px solid #8a4b2a;border-radius:16px;padding:13px 22px;font-size:1.05rem;box-shadow:0 5px 0 #8a4b2a;transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #8a4b2a}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #8a4b2a}
+.btn.primary{background:linear-gradient(#57c46a,#2f8f4e);color:#fff}
+.btn.danger{background:linear-gradient(#ff7a6b,#d64541);color:#fff}
+.btn.small{padding:8px 14px;font-size:.92rem;border-radius:12px}
+.hidden{display:none!important}
+/* title */
+#titleScreen{text-align:center;padding:26px 16px 30px;margin-top:18px;position:relative;overflow:hidden}
+.awning{height:54px;margin:-26px -16px 10px;background:repeating-linear-gradient(90deg,#d64541 0 46px,#fff7e6 46px 92px);border-bottom:5px solid #8a4b2a;position:relative}
+.awning:after{content:"";position:absolute;left:0;right:0;bottom:-18px;height:18px;background:radial-gradient(circle at 23px -4px,transparent 20px,#d64541 21px);background-size:92px 18px;opacity:.95}
+h1{margin:.25em 0 .05em;font-size:clamp(2.2rem,7vw,4.2rem);line-height:1.02;letter-spacing:.5px;text-shadow:0 3px 0 #ffd08a}
+h1 .sub{display:block;font-size:.52em;color:var(--red);letter-spacing:3px;text-transform:uppercase}
+.tagline{font-size:clamp(1rem,2.6vw,1.2rem);margin:10px auto 4px;max-width:560px}
+.titleItems{font-size:clamp(2rem,6vw,3.2rem);letter-spacing:8px;margin:14px 0 4px;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.howto{max-width:620px;margin:16px auto;text-align:left;background:#fff;border:2px dashed #c98a4b;border-radius:16px;padding:14px 18px;line-height:1.55}
+.howto b{color:var(--red)}
+.bestLine{font-weight:800;margin:10px 0}
+/* HUD */
+#hud{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:10px 0}
+.hudBox{flex:1 1 104px;background:rgba(255,247,230,.96);border:3px solid #8a4b2a;border-radius:16px;padding:7px 10px;text-align:center;box-shadow:0 4px 0 rgba(138,75,42,.7)}
+.hudBox .label{font-size:.72rem;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:#8a4b2a}
+.hudBox .value{font-size:1.35rem;font-weight:1000;line-height:1.15}
+.hudBox.warn .value{color:var(--red);animation:blink .6s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+#progressWrap{height:16px;background:#e8d9bd;border:3px solid #8a4b2a;border-radius:999px;overflow:hidden;margin:0 0 10px}
+#progressBar{height:100%;width:0%;background:repeating-linear-gradient(45deg,#f7c948 0 14px,#f39c3c 14px 28px);transition:width .35s}
+/* play layout */
+#playArea{display:grid;grid-template-columns:1fr 1.25fr;gap:12px}
+.panel{padding:14px}
+.panel h2{margin:0 0 10px;font-size:1.05rem;letter-spacing:.6px;text-transform:uppercase}
+#customer{text-align:center}
+#custFace{font-size:4.6rem;line-height:1;display:inline-block;animation:bob 2.6s ease-in-out infinite}
+#custName{font-weight:1000;font-size:1.2rem;margin-top:2px}
+#custSpeech{background:#fff;border:2px solid #e0c48f;border-radius:14px;padding:8px 10px;margin:10px 0;font-style:italic;min-height:44px}
+#patienceWrap{height:18px;background:#e8d9bd;border:3px solid #8a4b2a;border-radius:999px;overflow:hidden}
+#patienceBar{height:100%;width:100%;background:linear-gradient(90deg,#57c46a,#a8d94e);transition:width .2s linear}
+#patienceBar.low{background:linear-gradient(90deg,#d64541,#f39c3c)}
+#patienceLabel{font-size:.85rem;font-weight:800;margin-top:5px}
+#orderList{list-style:none;margin:12px 0 0;padding:0;text-align:left}
+#orderList li{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #ecd9ae;border-radius:12px;padding:7px 11px;margin-bottom:7px;font-weight:800}
+#orderList li .em{font-size:1.6rem}
+#orderList li .need{margin-left:auto;font-size:1.05rem}
+#orderList li.done{border-color:var(--green);background:#eaf7ec}
+#orderList li.over{border-color:var(--red);background:#fdecea}
+#orderList li .tick{width:26px;text-align:center}
+/* shelf */
+#shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.itemBtn{background:linear-gradient(#fff,#ffeecb);border:3px solid #c98a4b;border-radius:16px;padding:9px 2px 7px;text-align:center;position:relative;transition:transform .08s,border-color .08s;min-height:92px}
+.itemBtn:hover{transform:translateY(-3px) scale(1.03);border-color:var(--orange)}
+.itemBtn:active{transform:scale(.96)}
+.itemBtn .em{font-size:2.15rem;line-height:1.1;display:block}
+.itemBtn .nm{font-weight:900;font-size:.82rem;display:block}
+.itemBtn .pr{font-size:.78rem;font-weight:800;color:#8a4b2a;display:block}
+.itemBtn .key{position:absolute;top:4px;left:6px;font-size:.68rem;font-weight:900;background:#8a4b2a;color:#fff;border-radius:6px;padding:1px 5px}
+.itemBtn .inBasket{position:absolute;top:4px;right:5px;min-width:24px;height:24px;line-height:24px;border-radius:50%;background:var(--red);color:#fff;font-weight:1000;font-size:.85rem;display:none}
+.itemBtn.has .inBasket{display:block}
+.shelfBoard{height:12px;background:linear-gradient(#a86532,#8a4b2a);border-radius:6px;margin:9px 0;box-shadow:0 4px 6px rgba(0,0,0,.2)}
+/* basket */
+#basketBar{margin-top:12px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#basketItems{flex:1 1 240px;font-size:1.55rem;min-height:40px;letter-spacing:3px}
+#basketItems .empty{font-size:.95rem;letter-spacing:0;color:#8a4b2a;font-style:italic}
+#msg{flex:1 1 100%;font-weight:900;min-height:24px;text-align:center;font-size:1.02rem}
+#msg.good{color:var(--green)}#msg.bad{color:var(--red)}
+.floatCoin{position:fixed;font-weight:1000;color:#b97d0a;font-size:1.5rem;pointer-events:none;z-index:50;text-shadow:0 2px 0 #fff;animation:floatUp 1.1s ease-out forwards}
+@keyframes floatUp{to{transform:translateY(-90px);opacity:0}}
+.shake{animation:shake .4s}@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.pop{animation:pop .35s}@keyframes pop{40%{transform:scale(1.07)}}
+/* overlay */
+.overlay{position:fixed;inset:0;background:rgba(59,35,20,.55);display:flex;align-items:center;justify-content:center;z-index:40;padding:16px}
+.overlay .card{max-width:480px;width:100%;text-align:center;padding:26px 22px}
+.overlay h2{margin:.1em 0;font-size:2rem}
+.overlay .big{font-size:3.4rem}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}
+.stats div{background:#fff;border:2px solid #ecd9ae;border-radius:12px;padding:9px}
+.stats .v{font-size:1.4rem;font-weight:1000}.stats .l{font-size:.75rem;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#8a4b2a}
+footer{text-align:center;color:#fff7e6;font-weight:700;margin-top:16px;text-shadow:0 1px 3px rgba(0,0,0,.4);font-size:.88rem}
+@media(max-width:720px){
+ #playArea{grid-template-columns:1fr}
+ #shelf{grid-template-columns:repeat(5,1fr);gap:6px}
+ .itemBtn{min-height:82px;padding:7px 1px 5px}.itemBtn .em{font-size:1.75rem}.itemBtn .nm{font-size:.72rem}
+ #custFace{font-size:3.6rem}
+ .hudBox{flex-basis:30%}
+}
+@media(max-width:420px){#shelf{grid-template-columns:repeat(5,1fr)}.itemBtn .key{display:none}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="hills"></div></div>
+<main id="app">
+
+  <!-- TITLE -->
+  <section id="titleScreen" class="card">
+    <div class="awning" aria-hidden="true"></div>
+    <h1>Pasar Pagi <span class="sub">Market Rush</span></h1>
+    <div class="titleItems" aria-hidden="true">🌶️ 🍅 🍌 🥚 🐟 🍞 ☕ 🍉</div>
+    <p class="tagline">The sun is up and the morning market is buzzing! Fill each customer's basket exactly as ordered before their patience runs out.</p>
+    <div class="howto">
+      <b>How to play</b><br>
+      1️⃣ Read the customer's order on the left.<br>
+      2️⃣ Tap items on the shelf (or press keys <b>1–0</b>) to put them in the basket. Tap again for more. Right-click / long-press an item to take one out.<br>
+      3️⃣ Press <b>Serve ✔</b> (or <b>Enter</b>) when the basket matches the order exactly.<br>
+      🪙 Fast, perfect serves earn coins, combo bonuses and score. Wrong baskets cost <b>5 seconds</b>. Reach the coin target before the day timer ends to open the next, busier day!
+    </div>
+    <p class="bestLine" id="bestLine">🏆 Best score: 0</p>
+    <button class="btn primary" id="startBtn" style="font-size:1.3rem;padding:16px 38px">▶ Open the Stall</button>
+    <p style="margin:12px 0 0"><button class="btn small" id="muteBtnTitle">🔊 Sound: On</button></p>
+  </section>
+
+  <!-- GAME -->
+  <section id="gameScreen" class="hidden">
+    <div id="hud">
+      <div class="hudBox"><div class="label">☀️ Day</div><div class="value" id="hudDay">1</div></div>
+      <div class="hudBox"><div class="label">🪙 Coins / Target</div><div class="value" id="hudCoins">0 / 300</div></div>
+      <div class="hudBox"><div class="label">⭐ Score</div><div class="value" id="hudScore">0</div></div>
+      <div class="hudBox"><div class="label">🔥 Combo</div><div class="value" id="hudCombo">×0</div></div>
+      <div class="hudBox" id="timeBox"><div class="label">⏰ Day Timer</div><div class="value" id="hudTime">90</div></div>
+      <div class="hudBox"><div class="label">🧺 Served</div><div class="value" id="hudServed">0</div></div>
+    </div>
+    <div id="progressWrap" title="Coin target progress"><div id="progressBar"></div></div>
+
+    <div id="playArea">
+      <div class="card panel" id="customer">
+        <h2>🧑 Customer</h2>
+        <div id="custFace">👩</div>
+        <div id="custName">Sari</div>
+        <div id="custSpeech">“Good morning!”</div>
+        <div id="patienceWrap"><div id="patienceBar"></div></div>
+        <div id="patienceLabel">Patience</div>
+        <ul id="orderList"></ul>
+      </div>
+
+      <div class="card panel">
+        <h2>🛒 Market Shelf — tap to add</h2>
+        <div id="shelf"></div>
+        <div class="shelfBoard"></div>
+        <p style="margin:0;font-size:.88rem;color:#8a4b2a;font-weight:700">Keys 1–0 add items · Right-click / long-press removes one · C clears · Enter serves · P pauses · M mutes</p>
+      </div>
+    </div>
+
+    <div class="card" id="basketBar">
+      <div style="font-weight:1000;font-size:1.1rem">🧺 Basket</div>
+      <div id="basketItems"><span class="empty">empty — tap shelf items</span></div>
+      <button class="btn small danger" id="clearBtn">✖ Clear</button>
+      <button class="btn primary" id="serveBtn" style="font-size:1.2rem">Serve ✔</button>
+      <button class="btn small" id="pauseBtn">⏸ Pause</button>
+      <button class="btn small" id="muteBtn">🔊</button>
+      <div id="msg" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <footer>Pasar Pagi: Market Rush · a cozy morning-market game · works offline</footer>
+</main>
+
+<!-- OVERLAYS -->
+<div class="overlay hidden" id="pauseOverlay">
+  <div class="card"><div class="big">⏸️</div><h2>Paused</h2><p>The market waits for you…</p>
+    <button class="btn primary" id="resumeBtn">▶ Resume</button>
+    <button class="btn" id="restartBtnP">↻ Restart Day</button>
+    <button class="btn" id="quitBtnP">🏠 Title</button>
+  </div>
+</div>
+<div class="overlay hidden" id="endOverlay">
+  <div class="card"><div class="big" id="endEmoji">🌅</div><h2 id="endTitle">Day Complete!</h2><p id="endText"></p>
+    <div class="stats">
+      <div><div class="v" id="stCoins">0</div><div class="l">🪙 Coins</div></div>
+      <div><div class="v" id="stScore">0</div><div class="l">⭐ Score</div></div>
+      <div><div class="v" id="stServed">0</div><div class="l">🧺 Served</div></div>
+      <div><div class="v" id="stBest">0</div><div class="l">🏆 Best Score</div></div>
+    </div>
+    <button class="btn primary" id="nextBtn">Next Day ▶</button>
+    <button class="btn" id="retryBtn">↻ Play Again</button>
+    <button class="btn" id="quitBtnE">🏠 Title</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ================= DATA ================= */
+var ITEMS=[
+ {id:"chili",name:"Chili",em:"🌶️",price:6},
+ {id:"tomato",name:"Tomato",em:"🍅",price:5},
+ {id:"banana",name:"Banana",em:"🍌",price:5},
+ {id:"egg",name:"Egg",em:"🥚",price:4},
+ {id:"fish",name:"Fish",em:"🐟",price:14},
+ {id:"bread",name:"Bread",em:"🍞",price:8},
+ {id:"coffee",name:"Coffee",em:"☕",price:10},
+ {id:"melon",name:"Watermelon",em:"🍉",price:12},
+ {id:"mango",name:"Mango",em:"🥭",price:9},
+ {id:"corn",name:"Corn",em:"🌽",price:6}
+];
+var CUSTOMERS=[
+ {name:"Sari",face:"👩",lines:["Good morning! Fresh ones, please.","For today's sambal, thank you!","Hurry, the bus is coming!"]},
+ {name:"Budi",face:"👨",lines:["Morning! My family is hungry.","Best price for a regular, eh?","Quick one today, please!"]},
+ {name:"Grandma Ani",face:"👵",lines:["Ah, the market smells lovely.","Pick the ripe ones, dear.","I have cooked since 1960!"]},
+ {name:"Dimas",face:"🧑",lines:["Fuel for a long work day!","One basket, coming right up?","Coffee first, questions later."]},
+ {name:"Rina",face:"👧",lines:["Mum sent me with a list!","Please make it exact!","I counted my coins twice."]},
+ {name:"Pak Haji",face:"👴",lines:["Peace be upon this market.","Quality over speed, friend.","For the family feast tonight."]},
+ {name:"Lala",face:"💁‍♀️",lines:["Brunch with friends today!","Make it colorful, please!","Instagram can wait, food can't."]},
+ {name:"Joko",face:"👨‍🌾",lines:["From my farm to your stall!","A fair trade, as always.","Rain is coming, let's be quick."]}
+];
+var THANKS=["Thank you! 🙏","Perfect, see you tomorrow!","Wonderful service! ⭐","Exactly right!","You are the best stall here!"];
+
+/* ================= STATE ================= */
+var S=null;
+function freshState(day,keepScore){
+  return {day:day,coins:0,target:230+day*70,score:keepScore||0,combo:0,bestCombo:0,
+    timeLeft:Math.max(60,96-day*4),served:0,lost:0,paused:false,over:false,
+    order:{},basket:{},patience:100,patienceMax:100,customer:null};
+}
+function $(id){return document.getElementById(id);}
+var best=0; try{best=parseInt(localStorage.getItem("pasarPagiBest")||"0",10)||0;}catch(e){best=0;}
+function saveBest(){try{localStorage.setItem("pasarPagiBest",String(best));}catch(e){}}
+
+/* ================= AUDIO (procedural WebAudio) ================= */
+var audioCtx=null,muted=false;
+try{muted=localStorage.getItem("pasarPagiMuted")==="1";}catch(e){}
+function ensureAudio(){ if(!audioCtx){ try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){audioCtx=null;} } if(audioCtx&&audioCtx.state==="suspended")audioCtx.resume(); }
+function tone(freq,dur,type,vol,when,slideTo){
+  if(muted||!audioCtx)return;
+  var t=audioCtx.currentTime+(when||0),o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
+  if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
+  g.gain.setValueAtTime(vol||0.16,t);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+dur+0.02);
+}
+function sClick(){ensureAudio();tone(660,0.07,"triangle",0.12);}
+function sPop(){ensureAudio();tone(420,0.09,"sine",0.18,0,760);}
+function sCoin(){ensureAudio();tone(988,0.1,"square",0.08);tone(1319,0.16,"square",0.08,0.08);tone(1568,0.22,"triangle",0.14,0.16);}
+function sBad(){ensureAudio();tone(220,0.22,"sawtooth",0.1,0,140);}
+function sLeave(){ensureAudio();tone(520,0.18,"triangle",0.12,0,300);}
+function sWin(){ensureAudio();[523,659,784,1047,1319].forEach(function(f,i){tone(f,0.28,"triangle",0.16,i*0.13);});}
+function sLose(){ensureAudio();[392,330,262,196].forEach(function(f,i){tone(f,0.32,"triangle",0.15,i*0.17);});}
+function updateMuteBtns(){
+  $("muteBtn").textContent=muted?"🔇":"🔊";
+  $("muteBtnTitle").textContent=muted?"🔇 Sound: Off":"🔊 Sound: On";
+}
+function toggleMute(){muted=!muted;try{localStorage.setItem("pasarPagiMuted",muted?"1":"0");}catch(e){}updateMuteBtns();if(!muted)sClick();}
+
+/* ================= CORE LOGIC (pure-ish, testable) ================= */
+function orderValue(order){var v=0;for(var k in order){for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].id===k)v+=ITEMS[i].price*order[k];}return v;}
+function basketMatches(order,basket){
+  var k;for(k in order)if((basket[k]||0)!==order[k])return false;
+  for(k in basket)if(basket[k]>0&&!order[k])return false;
+  return true;
+}
+function basketCount(basket){var n=0;for(var k in basket)n+=basket[k];return n;}
+function computeReward(order,combo,patiencePct){
+  var base=orderValue(order);
+  var patienceBonus=Math.round(base*0.5*Math.max(0,Math.min(1,patiencePct)));
+  var comboBonus=combo*2;
+  return {base:base,patienceBonus:patienceBonus,comboBonus:comboBonus,coins:base+patienceBonus+comboBonus,score:(base+patienceBonus+comboBonus)*10+combo*25};
+}
+function makeOrder(day,rng){
+  rng=rng||Math.random;
+  var kinds=Math.min(5,2+Math.floor(rng()*2)+Math.floor((day-1)/2)); /* day1:2-3 kinds */
+  var pool=ITEMS.slice(),order={};
+  for(var i=0;i<kinds&&pool.length;i++){
+    var idx=Math.floor(rng()*pool.length),item=pool.splice(idx,1)[0];
+    var maxQty=day>=4?3:2;
+    order[item.id]=1+Math.floor(rng()*maxQty);
+  }
+  return order;
+}
+
+/* ================= GAME FLOW ================= */
+var tickTimer=null,lastTick=0;
+function newCustomer(){
+  var c=CUSTOMERS[Math.floor(Math.random()*CUSTOMERS.length)];
+  S.customer=c;S.order=makeOrder(S.day);S.basket={};
+  /* patience shrinks as days pass: day1 ~34s, faster later, min 15s */
+  var secs=Math.max(15,36-S.day*2.2-basketCount(S.order)*0.7);
+  S.patienceMax=secs;S.patience=secs;
+  $("custFace").textContent=c.face;
+  $("custName").textContent=c.name;
+  $("custSpeech").textContent="“"+c.lines[Math.floor(Math.random()*c.lines.length)]+"”";
+  var cust=$("customer");cust.classList.remove("pop");void cust.offsetWidth;cust.classList.add("pop");
+  renderAll();
+}
+function startDay(day,keepScore){
+  S=freshState(day,keepScore);
+  $("titleScreen").classList.add("hidden");
+  $("gameScreen").classList.remove("hidden");
+  $("endOverlay").classList.add("hidden");
+  $("pauseOverlay").classList.add("hidden");
+  setMsg("Day "+day+" — reach 🪙 "+S.target+" before time runs out!","good");
+  newCustomer();renderAll();
+  lastTick=performance.now();
+  if(tickTimer)clearInterval(tickTimer);
+  tickTimer=setInterval(tick,100);
+}
+function tick(){
+  if(!S||S.paused||S.over)return;
+  var now=performance.now(),dt=Math.min(0.5,(now-lastTick)/1000);lastTick=now;
+  S.timeLeft-=dt;S.patience-=dt;
+  if(S.patience<=0){
+    S.lost++;S.combo=0;sLeave();
+    setMsg("😞 "+S.customer.name+" left — too slow! Combo lost.","bad");
+    if(S.timeLeft>0)newCustomer();
+  }
+  if(S.timeLeft<=0){S.timeLeft=0;endDay();}
+  renderHUD();renderPatience();
+}
+function endDay(){
+  if(S.over)return;S.over=true;
+  if(tickTimer)clearInterval(tickTimer);
+  var won=S.coins>=S.target;
+  if(S.score>best){best=S.score;saveBest();}
+  $("endEmoji").textContent=won?"🌅🎉":"🌇";
+  $("endTitle").textContent=won?("Day "+S.day+" Complete!"):("Day "+S.day+" Over");
+  $("endText").textContent=won
+    ?("You earned 🪙 "+S.coins+" and beat the target of "+S.target+"! Tomorrow the market gets busier — bigger orders, less patience.")
+    :("You earned 🪙 "+S.coins+" of the "+S.target+" target. Serve faster and protect your combo to earn bonus coins!");
+  $("stCoins").textContent=S.coins;$("stScore").textContent=S.score;
+  $("stServed").textContent=S.served;$("stBest").textContent=best;
+  $("nextBtn").classList.toggle("hidden",!won);
+  $("nextBtn").textContent="Day "+(S.day+1)+" ▶";
+  $("retryBtn").textContent=won?"↻ Replay Day "+S.day:"↻ Try Day "+S.day+" Again";
+  $("endOverlay").classList.remove("hidden");
+  if(won)sWin();else sLose();
+  updateBestLine();
+}
+function serve(){
+  if(!S||S.paused||S.over)return;
+  ensureAudio();
+  if(basketCount(S.basket)===0){setMsg("🧺 The basket is empty! Tap shelf items first.","bad");sBad();return;}
+  if(basketMatches(S.order,S.basket)){
+    var r=computeReward(S.order,S.combo,S.patience/S.patienceMax);
+    S.coins+=r.coins;S.score+=r.score;S.served++;S.combo++;
+    if(S.combo>S.bestCombo)S.bestCombo=S.combo;
+    /* small time bonus for a perfect serve keeps the rush alive */
+    S.timeLeft=Math.min(120,S.timeLeft+2);
+    sCoin();floatText("+"+r.coins+" 🪙");
+    setMsg("✔ "+THANKS[Math.floor(Math.random()*THANKS.length)]+"  +🪙"+r.coins+" (items "+r.base+" + speed "+r.patienceBonus+" + combo "+r.comboBonus+") · +2s","good");
+    newCustomer();
+  }else{
+    S.combo=0;S.timeLeft=Math.max(0,S.timeLeft-5);S.patience=Math.max(1,S.patience-3);
+    sBad();
+    var bar=$("basketBar");bar.classList.remove("shake");void bar.offsetWidth;bar.classList.add("shake");
+    setMsg("✖ Wrong basket! −5 seconds. Check the order ticks, then fix the basket.","bad");
+    renderAll();
+    if(S.timeLeft<=0)endDay();
+  }
+  renderHUD();
+}
+function addItem(id){
+  if(!S||S.paused||S.over)return;ensureAudio();
+  S.basket[id]=(S.basket[id]||0)+1;sPop();renderAll();
+}
+function removeItem(id){
+  if(!S||S.paused||S.over)return;ensureAudio();
+  if(S.basket[id]>0){S.basket[id]--;if(S.basket[id]===0)delete S.basket[id];sClick();renderAll();}
+}
+function clearBasket(){if(!S||S.paused||S.over)return;S.basket={};sClick();setMsg("Basket cleared.","");renderAll();}
+function setPaused(p){
+  if(!S||S.over)return;S.paused=p;lastTick=performance.now();
+  $("pauseOverlay").classList.toggle("hidden",!p);
+}
+function toTitle(){
+  if(tickTimer)clearInterval(tickTimer);
+  S=null;
+  $("gameScreen").classList.add("hidden");
+  $("endOverlay").classList.add("hidden");
+  $("pauseOverlay").classList.add("hidden");
+  $("titleScreen").classList.remove("hidden");
+  updateBestLine();
+}
+function floatText(txt){
+  var el=document.createElement("div");el.className="floatCoin";el.textContent=txt;
+  el.style.left=(window.innerWidth/2-50)+"px";el.style.top=(window.innerHeight/2-40)+"px";
+  document.body.appendChild(el);setTimeout(function(){el.remove();},1150);
+}
+function setMsg(t,cls){var m=$("msg");m.textContent=t;m.className=cls||"";}
+
+/* ================= RENDER ================= */
+function renderHUD(){
+  if(!S)return;
+  $("hudDay").textContent=S.day;
+  $("hudCoins").textContent=S.coins+" / "+S.target;
+  $("hudScore").textContent=S.score;
+  $("hudCombo").textContent="×"+S.combo;
+  $("hudTime").textContent=Math.ceil(S.timeLeft)+"s";
+  $("hudServed").textContent=S.served;
+  $("timeBox").classList.toggle("warn",S.timeLeft<=15&&!S.over);
+  $("progressBar").style.width=Math.min(100,S.coins/S.target*100)+"%";
+}
+function renderPatience(){
+  if(!S)return;
+  var pct=Math.max(0,S.patience/S.patienceMax*100);
+  var bar=$("patienceBar");bar.style.width=pct+"%";
+  bar.classList.toggle("low",pct<32);
+  $("patienceLabel").textContent=pct<32?"😠 Patience — hurry!":"😊 Patience";
+}
+function renderOrder(){
+  var ul=$("orderList");ul.innerHTML="";
+  ITEMS.forEach(function(it){
+    if(!S.order[it.id])return;
+    var need=S.order[it.id],have=S.basket[it.id]||0;
+    var li=document.createElement("li");
+    li.className=have===need?"done":(have>need?"over":"");
+    li.innerHTML='<span class="tick">'+(have===need?"✅":have>need?"⚠️":"⬜")+'</span><span class="em">'+it.em+'</span><span>'+it.name+'</span><span class="need">'+have+" / "+need+"</span>";
+    ul.appendChild(li);
+  });
+  /* extras not in order */
+  ITEMS.forEach(function(it){
+    if(S.order[it.id]||!S.basket[it.id])return;
+    var li=document.createElement("li");li.className="over";
+    li.innerHTML='<span class="tick">⚠️</span><span class="em">'+it.em+'</span><span>'+it.name+' (not ordered!)</span><span class="need">'+S.basket[it.id]+" / 0</span>";
+    ul.appendChild(li);
+  });
+}
+function renderBasket(){
+  var box=$("basketItems"),parts=[];
+  ITEMS.forEach(function(it){var n=S.basket[it.id]||0;for(var i=0;i<n;i++)parts.push(it.em);});
+  box.innerHTML=parts.length?parts.join(" "):'<span class="empty">empty — tap shelf items</span>';
+  document.querySelectorAll(".itemBtn").forEach(function(btn){
+    var n=S.basket[btn.getAttribute("data-id")]||0;
+    btn.classList.toggle("has",n>0);
+    btn.querySelector(".inBasket").textContent=n;
+  });
+}
+function renderAll(){if(!S)return;renderHUD();renderPatience();renderOrder();renderBasket();}
+function updateBestLine(){$("bestLine").textContent="🏆 Best score: "+best;}
+
+/* ================= BUILD SHELF + INPUT ================= */
+function buildShelf(){
+  var shelf=$("shelf");
+  ITEMS.forEach(function(it,i){
+    var b=document.createElement("button");
+    b.className="itemBtn";b.setAttribute("data-id",it.id);
+    b.setAttribute("aria-label","Add "+it.name+", "+it.price+" coins");
+    b.innerHTML='<span class="key">'+((i+1)%10)+'</span><span class="inBasket">0</span><span class="em">'+it.em+'</span><span class="nm">'+it.name+'</span><span class="pr">🪙 '+it.price+'</span>';
+    b.addEventListener("click",function(){addItem(it.id);});
+    b.addEventListener("contextmenu",function(e){e.preventDefault();removeItem(it.id);});
+    var pressTimer=null,longPressed=false;
+    b.addEventListener("touchstart",function(){longPressed=false;pressTimer=setTimeout(function(){longPressed=true;removeItem(it.id);},550);},{passive:true});
+    b.addEventListener("touchend",function(e){clearTimeout(pressTimer);if(longPressed)e.preventDefault();});
+    b.addEventListener("touchmove",function(){clearTimeout(pressTimer);},{passive:true});
+    shelf.appendChild(b);
+  });
+}
+document.addEventListener("keydown",function(e){
+  if(e.repeat)return;
+  var k=e.key.toLowerCase();
+  if(k==="m"){toggleMute();return;}
+  if(!$("titleScreen").classList.contains("hidden")){
+    if(k==="enter"||k===" "){e.preventDefault();ensureAudio();startDay(1,0);}
+    return;
+  }
+  if(!S)return;
+  if(k==="p"||k==="escape"){setPaused(!S.paused);return;}
+  if(S.paused)return;
+  if(k>="0"&&k<="9"){var idx=k==="0"?9:parseInt(k,10)-1;if(ITEMS[idx])addItem(ITEMS[idx].id);}
+  else if(k==="enter"||k===" "){e.preventDefault();serve();}
+  else if(k==="c"||k==="backspace"){e.preventDefault();clearBasket();}
+});
+$("startBtn").addEventListener("click",function(){ensureAudio();sClick();startDay(1,0);});
+$("serveBtn").addEventListener("click",serve);
+$("clearBtn").addEventListener("click",clearBasket);
+$("pauseBtn").addEventListener("click",function(){setPaused(true);});
+$("resumeBtn").addEventListener("click",function(){setPaused(false);});
+$("muteBtn").addEventListener("click",toggleMute);
+$("muteBtnTitle").addEventListener("click",toggleMute);
+$("restartBtnP").addEventListener("click",function(){startDay(S?S.day:1,0);});
+$("quitBtnP").addEventListener("click",toTitle);
+$("quitBtnE").addEventListener("click",toTitle);
+$("retryBtn").addEventListener("click",function(){startDay(S?S.day:1,0);});
+$("nextBtn").addEventListener("click",function(){var d=S?S.day+1:1,sc=S?S.score:0;startDay(d,sc);});
+
+buildShelf();updateMuteBtns();updateBestLine();
+
+/* exposed for automated QA harness (harmless in production) */
+window.PasarPagi={ITEMS:ITEMS,makeOrder:makeOrder,basketMatches:basketMatches,computeReward:computeReward,orderValue:orderValue,freshState:freshState,getState:function(){return S;}};
+</script>
+</body>
+</html>
